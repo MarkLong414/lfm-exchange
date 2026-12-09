@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LF&amp;M Exchange</title>
+<meta name="claude:search" content="A phone currency converter for travellers. Photograph a price tag or type a price and see it in Thai baht, UAE dirhams, British pounds and US dollars. Dark green glass panels on an emerald background with a cream results card. Similar to a travel exchange-rate calculator.">
+<meta name="theme-color" content="#666D63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LF&amp;M Exchange">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* VOICE calm, botanical, premium · IDEA a plant-care design kit applied to money
+   COLOUR sage-grey ground, charcoal-olive cards, pale sage accent, amber for warnings
+   TYPE iPhone system font (San Francisco) · LAYOUT one screen, cards stacked */
+:root{
+  --ink:#ECEFE8; --mute:#A9B0A6; --card:#2C302B; --card2:#343932; --line:rgba(236,239,232,.10); --edge:rgba(236,239,232,.22);
+  --sage:#A9C8A1; --sage2:#6F7F6B; --sageink:#1F2A1D; --amber:#E3B04B;
+  --f-in:34px; --f-out:30px; --f-lab:16px; --f-btn:18px; --f-stat:19px; --row:52px;
+}
+body.big{--f-in:44px; --f-out:40px; --f-lab:19px; --f-btn:21px; --f-stat:23px; --row:66px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#4E554C}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#4E554C;-webkit-text-size-adjust:100%;font-feature-settings:"tnum"}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 50% at 85% 0%,rgba(140,150,136,.55),rgba(140,150,136,0) 70%),linear-gradient(170deg,#666D63 0%,#555C53 50%,#454B43 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.glass{background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px rgba(20,24,19,.28)}
+.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(8px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px}
+.aa{width:44px;height:44px;border-radius:50%;color:var(--ink);font-weight:600;font-size:16px;font-family:inherit;flex:none}
+.aa[aria-pressed="true"]{background:var(--sage);color:var(--sageink);border-color:var(--sage)}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:-4px;font-size:13px}
+.status.ok{align-self:flex-start;background:var(--sage2);color:#E8EFE4;border-radius:10px;padding:5px 10px;font-weight:600}
+.status.bad{color:var(--amber);border:1px solid var(--amber);padding:8px 12px;border-radius:12px;font-size:14px}
+.status button{min-height:38px;padding:0 14px;border:0;border-radius:19px;background:var(--sage);color:var(--sageink);font-weight:700;font-size:14px;font-family:inherit}
+.bar{flex:1 1 100%;height:6px;border-radius:3px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .2s}
+.scan{border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:186px}
+.view{position:relative;flex:1 1 0;min-height:110px;border-radius:18px;background:#232622;display:grid;place-items:center;overflow:hidden}
+.view .hint{border:1.5px dashed rgba(169,200,161,.6);border-radius:16px;width:70%;height:62%;max-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--sage);font-size:32px;font-weight:400}
+.view .hint em{font-style:normal;font-size:14px;color:var(--mute)}
+.view canvas{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view.has canvas{display:block}.view.has .hint{display:none}
+.busy{position:absolute;inset:0;background:rgba(35,38,34,.82);color:var(--sage);display:none;place-items:center;font-weight:600;font-size:19px;text-align:center;padding:12px;z-index:2}
+.view.work .busy{display:grid}
+.over{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;display:flex;flex-direction:column;gap:6px}
+.picks{display:none;flex-wrap:wrap;gap:6px;align-items:center;color:var(--ink);font-size:14px;background:rgba(35,38,34,.86);border-radius:20px;padding:6px 6px 6px 12px}
+.picks.on{display:flex}
+.picks button{min-height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:transparent;color:var(--ink);font-weight:600;font-size:18px;font-family:inherit}
+.picks button[aria-pressed="true"]{background:var(--sage);color:var(--sageink);border-color:var(--sage)}
+.msg{color:var(--ink);font-size:15px;display:none;background:rgba(35,38,34,.9);border-radius:14px;padding:10px 12px}.msg.on{display:block}
+.row{display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border-radius:26px;font-weight:600;font-size:var(--f-btn);font-family:inherit;display:grid;place-items:center;text-align:center;cursor:pointer}
+.btn.pri{background:var(--sage);color:var(--sageink);flex:1.8;border:0}
+.btn.sec{color:var(--ink);font-weight:500;font-size:calc(var(--f-btn) - 2px);padding:0 6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));border:1.5px solid var(--edge)}
+.btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.loc{display:flex;flex-direction:column;gap:6px}
+.lhead{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 4px}
+.lhead span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.lhead button{min-height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;font-family:inherit}
+.seg{display:flex;gap:4px;padding:5px;border-radius:22px}
+.seg button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:17px;background:transparent;color:var(--mute);font-family:inherit;padding:4px 2px}
+.seg .pl{font-size:calc(var(--f-btn) - 1px);font-weight:600;white-space:nowrap}
+.seg button small{font-size:12px;font-weight:500;letter-spacing:.3px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--sage);color:var(--sageink);box-shadow:0 4px 14px rgba(169,200,161,.25)}
+.seg button[aria-pressed="true"] small{font-weight:700}
+.dh{width:.74em;height:.74em;display:inline-block;vertical-align:-.03em}
+.field{display:flex;align-items:center;gap:8px;border-radius:26px;padding:4px 8px 4px 18px}
+.field:focus-within{border-color:var(--sage);box-shadow:0 0 0 1px var(--sage)}
+.field span{font-size:var(--f-in);font-weight:400;min-width:1.1em;color:var(--sage)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-weight:500;font-size:var(--f-in);font-family:inherit;padding:4px 0}
+.field input::placeholder{color:#7C8379;font-weight:400}
+.clear{width:44px;height:44px;flex:none;border:1px solid var(--edge);border-radius:50%;background:transparent;color:var(--ink);font-size:22px}
+.outs{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:4px 18px;box-shadow:0 10px 24px rgba(20,24,19,.28)}
+.out{display:flex;align-items:center;gap:12px;min-height:var(--row);border-top:1px solid var(--line)}
+.out:first-child{border-top:0}
+.out .ic{width:38px;height:38px;flex:none;border-radius:50%;background:var(--sage2);color:#EAF2E6;display:grid;place-items:center;font-size:17px;font-weight:600}
+.out .lab{font-size:var(--f-lab);color:var(--mute);flex:1;min-width:0}
+.out .val{font-size:var(--f-out);font-weight:500;letter-spacing:-.4px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rates{border-radius:22px;padding:10px 6px 10px;display:flex;flex-direction:column;gap:8px}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 12px;font-size:14px;color:var(--mute)}
+.rtop .old{color:var(--amber);font-weight:600}
+.rtop button{min-height:34px;padding:0 14px;flex:none;border:1px solid var(--edge);border-radius:17px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;font-family:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats div{text-align:center;padding:0 4px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:var(--f-stat);font-weight:500}
+.stats small{display:block;font-size:12px;color:var(--mute)}
+.tip{display:none;border-radius:18px;padding:10px 14px;font-size:14px}
+.tip.on{display:block}
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(20,24,19,.6);padding:calc(40px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.sheet.on{display:flex}
+.pane{width:100%;max-width:540px;max-height:100%;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.phead{display:flex;justify-content:space-between;align-items:center}
+.phead h2{margin:0;font-size:24px;font-weight:400}
+.phead button{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:24px}
+.pnote{margin:0;font-size:14px;color:var(--mute)}
+#tq{min-height:50px;border-radius:25px;border:1px solid transparent;background:#232622;color:var(--ink);font-size:17px;padding:0 18px;font-family:inherit;outline:0}
+#tq:focus{border-color:var(--edge)}
+#tq::placeholder{color:#7C8379}
+.tlist{overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:2px;min-height:0}
+.tlist button{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border:0;border-radius:14px;background:transparent;color:var(--ink);font-size:18px;font-family:inherit;text-align:left}
+.tlist button small{font-size:14px;color:var(--mute)}
+.tlist button[aria-current="true"]{background:var(--sage);color:var(--sageink)}
+.tlist button[aria-current="true"] small{color:var(--sageink)}
+.tlist p{color:var(--mute);padding:8px 16px;margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>LF&amp;M Exchange</h1>
+    <button class="aa glass" id="aa" type="button" aria-pressed="false" aria-label="Bigger text">Aa</button>
+  </header>
+
+  <div class="status" id="status" role="status">Checking offline setup…</div>
+
+  <section class="scan glass" aria-label="Price scanner">
+    <div class="view" id="view">
+      <div class="hint" id="hint">฿</div>
+      <canvas id="cv"></canvas>
+      <div class="busy" id="busy">Reading price…</div>
+      <div class="over"><div class="msg" id="msg"></div><div class="picks" id="picks"></div></div>
+    </div>
+    <div class="row">
+      <label class="btn pri">Take photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
+      <label class="btn sec">Use photo<input id="lib" type="file" accept="image/*"></label>
+    </div>
+  </section>
+
+  <div class="loc"><div class="lhead"><span>I'm in</span><button type="button" id="chg">Change trip →</button></div><div class="seg glass" role="group" aria-label="I'm in" id="seg"></div></div>
+
+  <div class="field glass">
+    <span id="sym">฿</span>
+    <input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter price" aria-label="Price">
+    <button class="clear" id="clr" type="button" aria-label="Clear">×</button>
+  </div>
+
+  <div class="outs" id="outs"></div>
+
+  <div class="rates glass">
+    <div class="rtop"><span id="rdate"></span><button type="button" id="upd">Update</button></div>
+    <div class="stats" id="rline"></div>
+  </div>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <div class="pane glass">
+      <div class="phead"><h2 id="ttl">Trip country</h2><button type="button" id="tclose" aria-label="Close">×</button></div>
+      <p class="pnote">UAE, UK and USA always stay. This sets the first tab.</p>
+      <input id="tq" type="search" placeholder="Search country or currency" autocomplete="off" aria-label="Search">
+      <div class="tlist" id="tlist"></div>
+    </div>
+  </div>
+
+  <div class="tip glass" id="tip"><b>Put it on your home screen:</b> tap the Share button, then <b>Add to Home Screen</b>. Open it from there once while online.</div>
+</div>
+
+<script src="ocr/tesseract.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var DH='<svg class="dh" viewBox="0 0 100 100" role="img" aria-label="dirham" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="11" d="M28 12h20c26 0 40 16 40 38S74 88 48 88H28z"/><path stroke-width="8" d="M8 40h86M8 60h86"/></svg>';
+/* trip destinations: [country, currency code, currency name, 1-unit word] */
+var TRIPS=[
+ ['Thailand','THB','Thai baht','baht'],['Japan','JPY','Japanese yen','yen'],['South Korea','KRW','Korean won','won'],
+ ['China','CNY','Chinese yuan','yuan'],['Hong Kong','HKD','Hong Kong dollars','HK dollar'],['Taiwan','TWD','Taiwan dollars','TW dollar'],
+ ['Singapore','SGD','Singapore dollars','SG dollar'],['Malaysia','MYR','Malaysian ringgit','ringgit'],['Indonesia','IDR','Indonesian rupiah','rupiah'],
+ ['Vietnam','VND','Vietnamese dong','dong'],['Philippines','PHP','Philippine pesos','peso'],['India','INR','Indian rupees','rupee'],
+ ['Sri Lanka','LKR','Sri Lankan rupees','rupee'],['Maldives','MVR','Maldivian rufiyaa','rufiyaa'],['Nepal','NPR','Nepalese rupees','rupee'],
+ ['Pakistan','PKR','Pakistani rupees','rupee'],['Australia','AUD','Australian dollars','AU dollar'],['New Zealand','NZD','NZ dollars','NZ dollar'],
+ ['Canada','CAD','Canadian dollars','CA dollar'],['Mexico','MXN','Mexican pesos','peso'],['Brazil','BRL','Brazilian reais','real'],
+ ['South Africa','ZAR','South African rand','rand'],['Kenya','KES','Kenyan shillings','shilling'],['Mauritius','MUR','Mauritian rupees','rupee'],
+ ['Seychelles','SCR','Seychelles rupees','rupee'],['Egypt','EGP','Egyptian pounds','E pound'],['Morocco','MAD','Moroccan dirhams','dirham'],
+ ['Turkey','TRY','Turkish lira','lira'],['Saudi Arabia','SAR','Saudi riyals','riyal'],['Qatar','QAR','Qatari riyals','riyal'],
+ ['Oman','OMR','Omani rials','rial'],['Bahrain','BHD','Bahraini dinars','dinar'],['Kuwait','KWD','Kuwaiti dinars','dinar'],
+ ['Jordan','JOD','Jordanian dinars','dinar'],['France','EUR','Euros','euro'],['Germany','EUR','Euros','euro'],['Spain','EUR','Euros','euro'],
+ ['Italy','EUR','Euros','euro'],['Portugal','EUR','Euros','euro'],['Greece','EUR','Euros','euro'],['Netherlands','EUR','Euros','euro'],
+ ['Ireland','EUR','Euros','euro'],['Austria','EUR','Euros','euro'],['Belgium','EUR','Euros','euro'],['Cyprus','EUR','Euros','euro'],
+ ['Malta','EUR','Euros','euro'],['Croatia','EUR','Euros','euro'],['Switzerland','CHF','Swiss francs','franc'],['Norway','NOK','Norwegian kroner','krone'],
+ ['Sweden','SEK','Swedish kronor','krona'],['Denmark','DKK','Danish kroner','krone'],['Iceland','ISK','Icelandic krónur','króna'],
+ ['Poland','PLN','Polish zloty','zloty'],['Czechia','CZK','Czech koruna','koruna'],['Hungary','HUF','Hungarian forint','forint']
+];
+/* countries that write 1.250,50 instead of 1,250.50 */
+var COMMA_DEC={EUR:1,TRY:1,BRL:1,NOK:1,SEK:1,DKK:1,ISK:1,PLN:1,CZK:1,HUF:1,IDR:1,VND:1};
+var FIXED={AED:['UAE','UAE dirhams','dirham'],GBP:['UK','British pounds','pound'],USD:['USA','US dollars','dollar']};
+var trip=get('lfm_trip',null);
+if(!trip||!TRIPS.some(function(t){return t[0]===trip[0]})) trip=TRIPS[0];
+function info(c){
+  if(FIXED[c]) return {place:FIXED[c][0],name:FIXED[c][1],unit:FIXED[c][2]};
+  return {place:trip[0],name:trip[2],unit:trip[3]};
+}
+function sym(c){
+  if(c==='AED') return DH;
+  try{var p=new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).formatToParts(1).filter(function(x){return x.type==='currency'})[0];return p?p.value:c}catch(e){return c}
+}
+function decs(c){try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits}catch(e){return 2}}
+function cursNow(){return [trip[1],'AED','GBP','USD']}
+var SEED={THB:33.85,AED:3.6725,GBP:0.7691,USD:1};
+var ASSETS=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png',
+  'ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-simd-lstm.wasm.js','ocr/tesseract-core-lstm.wasm.js','ocr/eng.traineddata.gz'];
+var CACHE='lfm-exchange-v10';
+
+/* ---------- storage helpers ---------- */
+function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* ---------- rates (units of each currency per 1 baht) ---------- */
+/* rates: units of each currency per 1 US dollar, all currencies, saved for offline */
+var rates=get('lfm_rates',null);
+if(!rates||!rates.all) rates={all:SEED,ts:Date.UTC(2026,11,9),seed:true};
+var cur=get('bl_cur','THB');if(cursNow().indexOf(cur)<0)cur=trip[1];
+
+function fmt(n,c){
+  var d=decs(c);if(c==='THB'&&n>=100)d=0;if(n>=100000)d=0;
+  return n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function parseAmt(s){var n=parseFloat(String(s).replace(/[,\s]/g,''));return isFinite(n)&&n>=0?n:null}
+function rate(c){return rates.all[c]}
+
+function render(){
+  var CURS=cursNow(), others=CURS.filter(function(c){return c!==cur});
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cur===cur)});
+  $('sym').innerHTML=sym(cur);
+  $('hint').innerHTML=sym(cur)+'<em>Tag in '+info(cur).name+'</em>';
+  var missing=CURS.filter(function(c){return !(rate(c)>0)});
+  var n=parseAmt($('amt').value), usd=(n===null||!(rate(cur)>0))?null:n/rate(cur);
+  $('outs').innerHTML=others.map(function(c){
+    var v=(usd===null||!(rate(c)>0))?'—':sym(c)+' '+fmt(usd*rate(c),c);
+    return '<div class="out"><span class="ic">'+sym(c)+'</span><div class="lab">'+info(c).name+'</div><div class="val">'+v+'</div></div>';
+  }).join('');
+  $('rline').innerHTML=others.map(function(c){
+    var v=rate(c)/rate(cur),t=!(v>0)?'—':v>=1000?Math.round(v).toLocaleString('en-GB'):v.toFixed(v<0.1?4:v<1?3:2);
+    return '<div><b>'+sym(c)+' '+t+'</b><small>'+c+'</small></div>';
+  }).join('');
+  var days=Math.floor((Date.now()-rates.ts)/864e5);
+  var when=new Date(rates.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  $('rdate').innerHTML=missing.length?'<span class="old">No '+missing.join(', ')+' rate saved. Connect once.</span>':
+    '1 '+info(cur).unit+' buys · '+(days>=3?'<span class="old">rates '+days+' days old</span>':'rates '+when);
+}
+
+function fetchJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function updateRates(force){
+  if(!navigator.onLine) return Promise.resolve(false);
+  if(!force && !rates.seed && Date.now()-get('bl_try',0)<6*36e5) return Promise.resolve(false);
+  set('bl_try',Date.now());
+  return fetchJSON('https://open.er-api.com/v6/latest/USD').then(function(j){
+    if(j.result!=='success') throw 0;
+    return {all:j.rates,ts:(j.time_last_update_unix||Date.now()/1000)*1000};
+  }).catch(function(){
+    return fetchJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(function(j){
+      var all={};Object.keys(j.usd).forEach(function(k){if(/^[a-z]{3}$/.test(k))all[k.toUpperCase()]=j.usd[k]});
+      return {all:all,ts:Date.parse(j.date)||Date.now()};
+    });
+  }).then(function(r){
+    if(!(r.all&&r.all.THB>0&&r.all.AED>0&&r.all.GBP>0)) throw 0;
+    rates=r; set('lfm_rates',rates); render(); return true;
+  }).catch(function(){return false});
+}
+
+/* ---------- offline setup ---------- */
+function setStatus(cls,html){var s=$('status');s.className='status '+cls;s.innerHTML=html}
+function setupOffline(){
+  if(!('caches' in window)||!('serviceWorker' in navigator)){setStatus('bad','This browser cannot save the app for offline use. Open it in Safari.');return}
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+  if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){});
+  caches.open(CACHE).then(function(c){
+    return Promise.all(ASSETS.map(function(a){return c.match(a).then(function(m){return m?null:a})})).then(function(miss){
+      miss=miss.filter(Boolean);
+      if(!miss.length){setStatus('ok','✓ Ready to work offline');return}
+      if(!navigator.onLine){setStatus('bad','Offline setup not finished. Connect to the internet, then tap Retry. <button type="button" id="retry">Retry</button>');$('retry').onclick=setupOffline;return}
+      var done=0,total=miss.length;
+      setStatus('','Saving for offline use… <span id="cnt">0 of '+total+'</span><span class="bar"><i id="bar"></i></span>');
+      var chain=Promise.resolve();
+      miss.forEach(function(a){
+        chain=chain.then(function(){return fetch(a,{cache:'reload'})}).then(function(r){
+          if(!r.ok) throw new Error(a);
+          return c.put(a,r);
+        }).then(function(){done++;var e=$('cnt');if(e){e.textContent=done+' of '+total;$('bar').style.width=(100*done/total)+'%'}});
+      });
+      return chain.then(function(){setStatus('ok','✓ Ready to work offline')});
+    });
+  }).catch(function(){
+    setStatus('bad','Offline setup not finished. Check the internet, then tap Retry. <button type="button" id="retry">Retry</button>');
+    $('retry').onclick=setupOffline;
+  });
+}
+
+/* ---------- photo reading ---------- */
+var workerP=null;
+function base(p){return new URL(p,location.href).href.replace(/\/$/,'')}
+function getWorker(){
+  if(!workerP){
+    workerP=Tesseract.createWorker('eng',1,{workerPath:base('ocr/worker.min.js'),corePath:base('ocr'),langPath:base('ocr'),gzip:true,workerBlobURL:false})
+      .then(function(w){return w.setParameters({tessedit_pageseg_mode:'11'}).then(function(){return w})})
+      .catch(function(e){workerP=null;throw e});
+  }
+  return workerP;
+}
+function loadImage(file){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){res(im);setTimeout(function(){URL.revokeObjectURL(u)},3000)};
+    im.onerror=rej; im.src=u;
+  });
+}
+function findPrices(words){
+  var out=[],seen={};
+  words.forEach(function(w){
+    var t=(w.text||'').replace(/[Oo](?=\d)|(?<=\d)[Oo]/g,'0');
+    if(COMMA_DEC[cur]) t=t.replace(/[.,]/g,function(m){return m==='.'?',':'.'});
+    var re=/\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g,m;
+    while((m=re.exec(t))){
+      var raw=m[0],digits=raw.replace(/[^\d]/g,'');
+      if(digits.length>7&&raw.indexOf(',')<0) continue;      /* barcodes, phone numbers */
+      var v=parseFloat(raw.replace(/,/g,''));
+      if(!(v>0)||v>=1e7) continue;
+      var h=w.bbox.y1-w.bbox.y0, score=h*(Math.max(w.confidence,20)/100)*(/[^\w\s.,]|[A-Z]{3}/.test(t)?1.3:1);
+      if(seen[v]){if(seen[v].score<score){seen[v].score=score;seen[v].bbox=w.bbox}continue}
+      seen[v]={v:v,score:score,bbox:w.bbox}; out.push(seen[v]);
+    }
+  });
+  out.sort(function(a,b){return b.score-a.score});
+  return out.slice(0,5);
+}
+var lastImg=null,scale=1;
+function draw(box){
+  var cv=$('cv'),x=cv.getContext('2d');
+  x.drawImage(lastImg,0,0,cv.width,cv.height);
+  if(box){x.lineWidth=Math.max(4,cv.width/150);x.strokeStyle='#A9C8A1';
+    var p=cv.width/80;x.strokeRect(box.x0-p,box.y0-p,box.x1-box.x0+2*p,box.y1-box.y0+2*p)}
+}
+function pick(c){
+  $('amt').value=String(c.v); draw(c.bbox); render();
+  document.querySelectorAll('#picks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===String(c.v))});
+}
+function say(t){var m=$('msg');m.textContent=t||'';m.className='msg'+(t?' on':'')}
+function scan(file){
+  if(!file) return;
+  var view=$('view'),picks=$('picks');
+  say('');picks.className='picks';picks.innerHTML='';$('amt').value='';render();
+  view.classList.add('work');$('busy').textContent='Reading price…';
+  loadImage(file).then(function(im){
+    var max=1600,s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+    var cv=$('cv');cv.width=Math.round(im.naturalWidth*s);cv.height=Math.round(im.naturalHeight*s);
+    lastImg=im;draw(null);view.classList.add('has');
+    return getWorker().then(function(w){return w.recognize(cv)});
+  }).then(function(r){
+    var c=findPrices(r.data.words||[]);
+    view.classList.remove('work');
+    if(!c.length){say('No price found. Move closer, fill the frame with the tag, or type it below.');return}
+    picks.innerHTML='<span>'+(c.length>1?'Tap the price:':'Found:')+'</span>';
+    c.forEach(function(k){
+      var b=document.createElement('button');b.type='button';b.dataset.v=String(k.v);
+      b.textContent=k.v.toLocaleString('en-GB',{minimumFractionDigits:k.v%1?2:0,maximumFractionDigits:2});b.onclick=function(){pick(k)};picks.appendChild(b);
+    });
+    picks.className='picks on';pick(c[0]);
+  }).catch(function(){
+    view.classList.remove('work');
+    say(navigator.onLine?'Could not read that photo. Try again, or type the price below.':'The photo reader is not saved on this phone yet. Connect to the internet once, then try again.');
+  });
+}
+
+/* ---------- wiring ---------- */
+['cam','lib'].forEach(function(id){$(id).addEventListener('change',function(e){scan(e.target.files[0]);e.target.value=''})});
+function buildTabs(){
+  $('seg').innerHTML=cursNow().map(function(c){var i=info(c);return '<button type="button" data-cur="'+c+'" aria-label="I am in '+i.place+', prices in '+i.name+'"><span class="pl">'+i.place+'</span><small>'+sym(c)+' '+c+'</small></button>'}).join('');
+  document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){cur=b.dataset.cur;set('bl_cur',cur);render()}});
+}
+buildTabs();
+function listTrips(q){
+  q=(q||'').trim().toLowerCase();
+  $('tlist').innerHTML=TRIPS.filter(function(t){return !q||(t[0]+' '+t[1]+' '+t[2]).toLowerCase().indexOf(q)>=0}).map(function(t){
+    var i=TRIPS.indexOf(t);
+    return '<button type="button" data-i="'+i+'"'+(t[0]===trip[0]?' aria-current="true"':'')+'><span>'+t[0]+'</span><small>'+sym(t[1])+' '+t[1]+'</small></button>';
+  }).join('')||'<p>No match. Try the country name.</p>';
+  $('tlist').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+    trip=TRIPS[+b.dataset.i]; set('lfm_trip',trip); cur=trip[1]; set('bl_cur',cur);
+    buildTabs(); closeTrip(); $('amt').value=''; render(); updateRates(false);
+  }});
+}
+function openTrip(){$('sheet').className='sheet on';$('tq').value='';listTrips('');}
+function closeTrip(){$('sheet').className='sheet'}
+$('chg').onclick=openTrip; $('tclose').onclick=closeTrip;
+$('sheet').onclick=function(e){if(e.target===this)closeTrip()};
+$('tq').addEventListener('input',function(){listTrips(this.value)});
+$('amt').addEventListener('input',render);
+$('clr').onclick=function(){$('amt').value='';render();$('amt').focus()};
+$('aa').onclick=function(){var on=!document.body.classList.contains('big');document.body.classList.toggle('big',on);this.setAttribute('aria-pressed',on);set('bl_big',on)};
+if(get('bl_big',false)===true){document.body.classList.add('big');$('aa').setAttribute('aria-pressed','true')}
+$('upd').onclick=function(){var b=this;b.textContent='…';updateRates(true).then(function(ok){b.textContent=ok?'Done ✓':(navigator.onLine?'Try later':'No internet');setTimeout(function(){b.textContent='Update'},2500)})};
+document.addEventListener('visibilitychange',function(){if(!document.hidden){updateRates(false);render()}});
+window.addEventListener('online',function(){updateRates(false);setupOffline()});
+var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+if(!standalone&&/iPhone|iPad/.test(navigator.userAgent)) $('tip').className='tip on';
+
+render();setupOffline();updateRates(false);
+})();
+</script>
+</body>
+</html>
