@@ -23,6 +23,15 @@
   --f-in:34px; --f-out:30px; --f-lab:16px; --f-btn:18px; --f-stat:19px; --row:52px;
 }
 body.big{--f-in:44px; --f-out:40px; --f-lab:19px; --f-btn:21px; --f-stat:23px; --row:66px}
+body.big .seg .pl{font-size:17px}
+body.big .seg button small{font-size:13px}
+body.big .out{flex-wrap:wrap;gap:2px 12px;padding:8px 0}
+body.big .out .lab{flex:1 1 auto}
+body.big .out .val{flex:1 0 100%;text-align:right}
+body.big .stats b{font-size:19px}
+body.big .btn.sec{font-size:16px}
+body.big .field input{font-size:min(var(--f-in),9.5vw)}
+body.big .lfoot button{font-size:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#4E554C}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#4E554C;-webkit-text-size-adjust:100%;font-feature-settings:"tnum"}
@@ -40,7 +49,7 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
 .status button{min-height:38px;padding:0 14px;border:0;border-radius:19px;background:var(--sage);color:var(--sageink);font-weight:700;font-size:14px;font-family:inherit}
 .bar{flex:1 1 100%;height:6px;border-radius:3px;background:var(--card2);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .2s}
-.scan{border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:186px}
+.scan{border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:172px}
 .view{position:relative;flex:1 1 0;min-height:110px;border-radius:18px;background:#232622;display:grid;place-items:center;overflow:hidden}
 .view .hint{border:1.5px dashed rgba(169,200,161,.6);border-radius:16px;width:70%;height:62%;max-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--sage);font-size:32px;font-weight:400}
 .view .hint em{font-style:normal;font-size:14px;color:var(--mute)}
@@ -48,6 +57,8 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
 .view.has canvas{display:block}.view.has .hint{display:none}
 .busy{position:absolute;inset:0;background:rgba(35,38,34,.82);color:var(--sage);display:none;place-items:center;font-weight:600;font-size:19px;text-align:center;padding:12px;z-index:2}
 .view.work .busy{display:grid}
+.xphoto{display:none;position:absolute;top:8px;right:8px;z-index:3;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:rgba(35,38,34,.88);color:var(--ink);font-size:15px;font-weight:600;font-family:inherit}
+.view.has .xphoto{display:block}
 .over{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;display:flex;flex-direction:column;gap:6px}
 .picks{display:none;flex-wrap:wrap;gap:6px;align-items:center;color:var(--ink);font-size:14px;background:rgba(35,38,34,.86);border-radius:20px;padding:6px 6px 6px 12px}
 .picks.on{display:flex}
@@ -56,31 +67,36 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
 .msg{color:var(--ink);font-size:15px;display:none;background:rgba(35,38,34,.9);border-radius:14px;padding:10px 12px}.msg.on{display:block}
 .row{display:flex;gap:10px}
 .btn{flex:1;min-height:52px;border-radius:26px;font-weight:600;font-size:var(--f-btn);font-family:inherit;display:grid;place-items:center;text-align:center;cursor:pointer}
-.btn.pri{background:var(--sage);color:var(--sageink);flex:1.8;border:0}
+.btn.pri{background:var(--sage);color:var(--sageink);flex:1.25;border:0}
+.btn.sec{white-space:nowrap}
 .btn.sec{color:var(--ink);font-weight:500;font-size:calc(var(--f-btn) - 2px);padding:0 6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));border:1.5px solid var(--edge)}
 .btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .loc{display:flex;flex-direction:column;gap:6px}
-.lhead{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 4px}
+.lhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 6px}
+.lhead span{grid-column:1;text-align:center}
+.lfoot{display:flex;justify-content:flex-start;margin-top:-2px}
 .lhead span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
-.lhead button{min-height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;font-family:inherit}
+.lfoot button{min-height:36px;padding:0 12px;white-space:nowrap;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;font-family:inherit}
 .seg{display:flex;gap:4px;padding:5px;border-radius:22px}
 .seg button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:17px;background:transparent;color:var(--mute);font-family:inherit;padding:4px 2px}
-.seg .pl{font-size:calc(var(--f-btn) - 1px);font-weight:600;white-space:nowrap}
+.seg .pl{font-size:calc(var(--f-btn) - 1px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .seg button small{font-size:12px;font-weight:500;letter-spacing:.3px;white-space:nowrap}
+.seg button.fx{background:#26382B;margin-left:0}
+.seg button.fx+button.fx{margin-left:-2px}
 .seg button[aria-pressed="true"]{background:var(--sage);color:var(--sageink);box-shadow:0 4px 14px rgba(169,200,161,.25)}
 .seg button[aria-pressed="true"] small{font-weight:700}
 .dh{width:.74em;height:.74em;display:inline-block;vertical-align:-.03em}
-.field{display:flex;align-items:center;gap:8px;border-radius:26px;padding:4px 8px 4px 18px}
-.field:focus-within{border-color:var(--sage);box-shadow:0 0 0 1px var(--sage)}
-.field span{font-size:var(--f-in);font-weight:400;min-width:1.1em;color:var(--sage)}
-.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-weight:500;font-size:var(--f-in);font-family:inherit;padding:4px 0}
-.field input::placeholder{color:#7C8379;font-weight:400}
-.clear{width:44px;height:44px;flex:none;border:1px solid var(--edge);border-radius:50%;background:transparent;color:var(--ink);font-size:22px}
+.field{display:flex;align-items:center;gap:8px;border-radius:26px;padding:4px 8px 4px 18px;background:var(--sage);border-color:var(--sage)}
+.field:focus-within{box-shadow:0 0 0 3px rgba(169,200,161,.45)}
+.field span{font-size:var(--f-in);font-weight:500;min-width:1.1em;color:var(--sageink)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--sageink);font-weight:600;font-size:var(--f-in);font-family:inherit;padding:4px 0}
+.field input::placeholder{color:rgba(31,42,29,.55);font-weight:500}
+.clear{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--sageink);color:var(--sage);font-size:22px}
 .outs{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:4px 18px;box-shadow:0 10px 24px rgba(20,24,19,.28)}
 .out{display:flex;align-items:center;gap:12px;min-height:var(--row);border-top:1px solid var(--line)}
 .out:first-child{border-top:0}
 .out .ic{width:38px;height:38px;flex:none;border-radius:50%;background:var(--sage2);color:#EAF2E6;display:grid;place-items:center;font-size:17px;font-weight:600}
-.out .lab{font-size:var(--f-lab);color:var(--mute);flex:1;min-width:0}
+.out .lab{font-size:calc(var(--f-lab) + 2px);font-weight:600;letter-spacing:.06em;color:var(--mute);flex:1;min-width:0}
 .out .val{font-size:var(--f-out);font-weight:500;letter-spacing:-.4px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rates{border-radius:22px;padding:10px 6px 10px;display:flex;flex-direction:column;gap:8px}
 .rtop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 12px;font-size:14px;color:var(--mute)}
@@ -125,20 +141,21 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
       <div class="hint" id="hint">฿</div>
       <canvas id="cv"></canvas>
       <div class="busy" id="busy">Reading price…</div>
+      <button type="button" class="xphoto" id="xphoto" aria-label="Clear photo">✕ Clear photo</button>
       <div class="over"><div class="msg" id="msg"></div><div class="picks" id="picks"></div></div>
     </div>
     <div class="row">
       <label class="btn pri">Take photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
-      <label class="btn sec">Use photo<input id="lib" type="file" accept="image/*"></label>
+      <label class="btn sec">Use photo from file<input id="lib" type="file" accept="image/*"></label>
     </div>
   </section>
 
-  <div class="loc"><div class="lhead"><span>I'm in</span><button type="button" id="chg">Change trip →</button></div><div class="seg glass" role="group" aria-label="I'm in" id="seg"></div></div>
+  <div class="loc"><div class="lhead"><span>I'm in</span></div><div class="seg glass" role="group" aria-label="I'm in" id="seg"></div><div class="lfoot"><button type="button" id="chg">Change location currency →</button></div></div>
 
   <div class="field glass">
     <span id="sym">฿</span>
     <input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter price" aria-label="Price">
-    <button class="clear" id="clr" type="button" aria-label="Clear">×</button>
+    <button class="clear" id="clr" type="button" aria-label="Clear price and photo">×</button>
   </div>
 
   <div class="outs" id="outs"></div>
@@ -179,10 +196,10 @@ var TRIPS=[
  ['Seychelles','SCR','Seychelles rupees','rupee'],['Egypt','EGP','Egyptian pounds','E pound'],['Morocco','MAD','Moroccan dirhams','dirham'],
  ['Turkey','TRY','Turkish lira','lira'],['Saudi Arabia','SAR','Saudi riyals','riyal'],['Qatar','QAR','Qatari riyals','riyal'],
  ['Oman','OMR','Omani rials','rial'],['Bahrain','BHD','Bahraini dinars','dinar'],['Kuwait','KWD','Kuwaiti dinars','dinar'],
- ['Jordan','JOD','Jordanian dinars','dinar'],['France','EUR','Euros','euro'],['Germany','EUR','Euros','euro'],['Spain','EUR','Euros','euro'],
- ['Italy','EUR','Euros','euro'],['Portugal','EUR','Euros','euro'],['Greece','EUR','Euros','euro'],['Netherlands','EUR','Euros','euro'],
- ['Ireland','EUR','Euros','euro'],['Austria','EUR','Euros','euro'],['Belgium','EUR','Euros','euro'],['Cyprus','EUR','Euros','euro'],
- ['Malta','EUR','Euros','euro'],['Croatia','EUR','Euros','euro'],['Switzerland','CHF','Swiss francs','franc'],['Norway','NOK','Norwegian kroner','krone'],
+ ['Jordan','JOD','Jordanian dinars','dinar'],['Europe','EUR','Euros','euro'],
+ 
+ 
+ ['Switzerland','CHF','Swiss francs','franc'],['Norway','NOK','Norwegian kroner','krone'],
  ['Sweden','SEK','Swedish kronor','krona'],['Denmark','DKK','Danish kroner','krone'],['Iceland','ISK','Icelandic krónur','króna'],
  ['Poland','PLN','Polish zloty','zloty'],['Czechia','CZK','Czech koruna','koruna'],['Hungary','HUF','Hungarian forint','forint']
 ];
@@ -190,6 +207,7 @@ var TRIPS=[
 var COMMA_DEC={EUR:1,TRY:1,BRL:1,NOK:1,SEK:1,DKK:1,ISK:1,PLN:1,CZK:1,HUF:1,IDR:1,VND:1};
 var FIXED={AED:['UAE','UAE dirhams','dirham'],GBP:['UK','British pounds','pound'],USD:['USA','US dollars','dollar']};
 var trip=get('lfm_trip',null);
+if(trip&&trip[1]==='EUR') trip=['Europe','EUR','Euros','euro'];
 if(!trip||!TRIPS.some(function(t){return t[0]===trip[0]})) trip=TRIPS[0];
 function info(c){
   if(FIXED[c]) return {place:FIXED[c][0],name:FIXED[c][1],unit:FIXED[c][2]};
@@ -201,10 +219,12 @@ function sym(c){
 }
 function decs(c){try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits}catch(e){return 2}}
 function cursNow(){return [trip[1],'AED','GBP','USD']}
-var SEED={THB:33.85,AED:3.6725,GBP:0.7691,USD:1};
+var SEED={"THB":33.863876,"JPY":160.357132,"KRW":1312.794286,"CNY":6.679703,"HKD":7.835217,"TWD":32.988533,"SGD":1.292936,"MYR":4.163628,"IDR":18409.786217,"VND":26002.526033,"PHP":64.194099,"INR":92.816764,"LKR":332.592365,"MVR":15.430144,"NPR":148.500459,"PKR":276.168287,"AUD":1.518667,"NZD":1.852351,"CAD":1.423664,"MXN":19.820817,"BRL":5.692859,"ZAR":17.395945,"KES":130.11072,"MUR":46.726955,"SCR":14.060164,"EGP":54.000586,"MAD":10.146202,"TRY":51.034303,"SAR":3.75,"QAR":3.64,"OMR":0.384497,"BHD":0.376,"KWD":0.309205,"JOD":0.709,"EUR":0.920296,"CHF":0.852421,"NOK":9.891318,"SEK":10.319808,"DKK":6.879241,"ISK":126.06543,"PLN":4.076846,"CZK":22.459229,"HUF":339.548994,"AED":3.6725,"GBP":0.76957,"USD":1};
 var ASSETS=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png',
   'ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-simd-lstm.wasm.js','ocr/tesseract-core-lstm.wasm.js','ocr/eng.traineddata.gz'];
-var CACHE='lfm-exchange-v10';
+var CACHE='lfm-exchange-v16';
+/* inside Claude's preview: no offline saving or live rates, and the language file has a different name */
+var PREVIEW=/[?&]preview\b/.test(location.search)||!/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname);
 
 /* ---------- storage helpers ---------- */
 function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -213,7 +233,8 @@ function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 /* ---------- rates (units of each currency per 1 baht) ---------- */
 /* rates: units of each currency per 1 US dollar, all currencies, saved for offline */
 var rates=get('lfm_rates',null);
-if(!rates||!rates.all) rates={all:SEED,ts:Date.UTC(2026,11,9),seed:true};
+if(!rates||!rates.all) rates={all:SEED,ts:1796688151000,seed:true};
+Object.keys(SEED).forEach(function(k){if(!(rates.all[k]>0))rates.all[k]=SEED[k]});
 var cur=get('bl_cur','THB');if(cursNow().indexOf(cur)<0)cur=trip[1];
 
 function fmt(n,c){
@@ -232,7 +253,7 @@ function render(){
   var n=parseAmt($('amt').value), usd=(n===null||!(rate(cur)>0))?null:n/rate(cur);
   $('outs').innerHTML=others.map(function(c){
     var v=(usd===null||!(rate(c)>0))?'—':sym(c)+' '+fmt(usd*rate(c),c);
-    return '<div class="out"><span class="ic">'+sym(c)+'</span><div class="lab">'+info(c).name+'</div><div class="val">'+v+'</div></div>';
+    return '<div class="out"><span class="ic">'+sym(c)+'</span><div class="lab">'+c+'</div><div class="val">'+v+'</div></div>';
   }).join('');
   $('rline').innerHTML=others.map(function(c){
     var v=rate(c)/rate(cur),t=!(v>0)?'—':v>=1000?Math.round(v).toLocaleString('en-GB'):v.toFixed(v<0.1?4:v<1?3:2);
@@ -246,7 +267,7 @@ function render(){
 
 function fetchJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function updateRates(force){
-  if(!navigator.onLine) return Promise.resolve(false);
+  if(PREVIEW||!navigator.onLine) return Promise.resolve(false);
   if(!force && !rates.seed && Date.now()-get('bl_try',0)<6*36e5) return Promise.resolve(false);
   set('bl_try',Date.now());
   return fetchJSON('https://open.er-api.com/v6/latest/USD').then(function(j){
@@ -296,7 +317,7 @@ var workerP=null;
 function base(p){return new URL(p,location.href).href.replace(/\/$/,'')}
 function getWorker(){
   if(!workerP){
-    workerP=Tesseract.createWorker('eng',1,{workerPath:base('ocr/worker.min.js'),corePath:base('ocr'),langPath:base('ocr'),gzip:true,workerBlobURL:false})
+    workerP=Tesseract.createWorker('eng',1,{workerPath:base('ocr/worker.min.js'),corePath:base('ocr'),langPath:PREVIEW?new URL('ocr/eng-data.wasm',location.href).href+'?f=':base('ocr'),gzip:true,workerBlobURL:false})
       .then(function(w){return w.setParameters({tessedit_pageseg_mode:'11'}).then(function(){return w})})
       .catch(function(e){workerP=null;throw e});
   }
@@ -336,7 +357,7 @@ function draw(box){
     var p=cv.width/80;x.strokeRect(box.x0-p,box.y0-p,box.x1-box.x0+2*p,box.y1-box.y0+2*p)}
 }
 function pick(c){
-  $('amt').value=String(c.v); draw(c.bbox); render();
+  $('amt').value=c.v.toLocaleString('en-GB',{maximumFractionDigits:2}); draw(c.bbox); render();
   document.querySelectorAll('#picks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===String(c.v))});
 }
 function say(t){var m=$('msg');m.textContent=t||'';m.className='msg'+(t?' on':'')}
@@ -369,13 +390,13 @@ function scan(file){
 /* ---------- wiring ---------- */
 ['cam','lib'].forEach(function(id){$(id).addEventListener('change',function(e){scan(e.target.files[0]);e.target.value=''})});
 function buildTabs(){
-  $('seg').innerHTML=cursNow().map(function(c){var i=info(c);return '<button type="button" data-cur="'+c+'" aria-label="I am in '+i.place+', prices in '+i.name+'"><span class="pl">'+i.place+'</span><small>'+sym(c)+' '+c+'</small></button>'}).join('');
+  $('seg').innerHTML=cursNow().map(function(c){var i=info(c);return '<button type="button"'+(FIXED[c]?' class="fx"':'')+' data-cur="'+c+'" aria-label="I am in '+i.place+', prices in '+i.name+'"><span class="pl">'+i.place+'</span><small>'+sym(c)+' '+c+'</small></button>'}).join('');
   document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){cur=b.dataset.cur;set('bl_cur',cur);render()}});
 }
 buildTabs();
 function listTrips(q){
   q=(q||'').trim().toLowerCase();
-  $('tlist').innerHTML=TRIPS.filter(function(t){return !q||(t[0]+' '+t[1]+' '+t[2]).toLowerCase().indexOf(q)>=0}).map(function(t){
+  $('tlist').innerHTML=TRIPS.slice().sort(function(a,b){return a[0].localeCompare(b[0])}).filter(function(t){return !q||(t[0]+' '+t[1]+' '+t[2]).toLowerCase().indexOf(q)>=0}).map(function(t){
     var i=TRIPS.indexOf(t);
     return '<button type="button" data-i="'+i+'"'+(t[0]===trip[0]?' aria-current="true"':'')+'><span>'+t[0]+'</span><small>'+sym(t[1])+' '+t[1]+'</small></button>';
   }).join('')||'<p>No match. Try the country name.</p>';
@@ -389,8 +410,25 @@ function closeTrip(){$('sheet').className='sheet'}
 $('chg').onclick=openTrip; $('tclose').onclick=closeTrip;
 $('sheet').onclick=function(e){if(e.target===this)closeTrip()};
 $('tq').addEventListener('input',function(){listTrips(this.value)});
-$('amt').addEventListener('input',render);
-$('clr').onclick=function(){$('amt').value='';render();$('amt').focus()};
+function commas(el){
+  var v=el.value.replace(/[^\d.]/g,''), i=v.indexOf('.');
+  if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2);
+  var a=v.split('.'), w=a[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  var out=a.length>1?w+'.'+a[1]:w;
+  if(out!==el.value){el.value=out;try{el.setSelectionRange(out.length,out.length)}catch(e){}}
+}
+$('amt').addEventListener('input',function(){commas(this);render()});
+function clearPhoto(){
+  lastImg=null;var v=$('view');v.classList.remove('has','work');
+  $('picks').className='picks';$('picks').innerHTML='';say('');
+}
+$('xphoto').onclick=function(){clearPhoto();$('amt').value='';render();};
+$('clr').onclick=function(){
+  $('amt').value='';lastImg=null;
+  var v=$('view');v.classList.remove('has','work');
+  $('picks').className='picks';$('picks').innerHTML='';say('');
+  render();
+};
 $('aa').onclick=function(){var on=!document.body.classList.contains('big');document.body.classList.toggle('big',on);this.setAttribute('aria-pressed',on);set('bl_big',on)};
 if(get('bl_big',false)===true){document.body.classList.add('big');$('aa').setAttribute('aria-pressed','true')}
 $('upd').onclick=function(){var b=this;b.textContent='…';updateRates(true).then(function(ok){b.textContent=ok?'Done ✓':(navigator.onLine?'Try later':'No internet');setTimeout(function(){b.textContent='Update'},2500)})};
@@ -399,7 +437,9 @@ window.addEventListener('online',function(){updateRates(false);setupOffline()});
 var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 if(!standalone&&/iPhone|iPad/.test(navigator.userAgent)) $('tip').className='tip on';
 
-render();setupOffline();updateRates(false);
+render();
+if(PREVIEW){setStatus('ok','Preview in Claude · rates from 8 Dec');$('tip').className='tip';}
+else{setupOffline();updateRates(false);}
 })();
 </script>
 </body>
