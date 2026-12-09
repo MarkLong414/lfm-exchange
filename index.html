@@ -20,7 +20,7 @@
 :root{
   --ink:#ECEFE8; --mute:#A9B0A6; --card:#2C302B; --card2:#343932; --line:rgba(236,239,232,.10); --edge:rgba(236,239,232,.22);
   --sage:#A9C8A1; --sage2:#6F7F6B; --sageink:#1F2A1D; --amber:#E3B04B;
-  --f-in:34px; --f-out:30px; --f-lab:16px; --f-btn:18px; --f-stat:19px; --row:52px;
+  --f-in:28px; --f-out:25px; --f-lab:14px; --f-btn:16px; --f-stat:17px; --row:44px;
 }
 body.big{--f-in:44px; --f-out:40px; --f-lab:19px; --f-btn:21px; --f-stat:23px; --row:66px}
 body.big .seg .pl{font-size:17px}
@@ -29,7 +29,8 @@ body.big .out{flex-wrap:wrap;gap:2px 12px;padding:8px 0}
 body.big .out .lab{flex:1 1 auto}
 body.big .out .val{flex:1 0 100%;text-align:right}
 body.big .stats b{font-size:19px}
-body.big .btn.sec{font-size:16px}
+body.big .btn{font-size:18px;min-height:46px}
+body.big .btn.sec{font-size:15px;white-space:normal;line-height:1.1}
 body.big .field input{font-size:min(var(--f-in),9.5vw)}
 body.big .lfoot button{font-size:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -38,10 +39,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvet
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 50% at 85% 0%,rgba(140,150,136,.55),rgba(140,150,136,0) 70%),linear-gradient(170deg,#666D63 0%,#555C53 50%,#454B43 100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .glass{background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px rgba(20,24,19,.28)}
-.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(8px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(8px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px}
-.aa{width:44px;height:44px;border-radius:50%;color:var(--ink);font-weight:600;font-size:16px;font-family:inherit;flex:none}
+h1{margin:0;font-size:26px;line-height:1.05;font-weight:400;letter-spacing:-.3px}
+.aa{width:40px;height:40px;border-radius:50%;color:var(--ink);font-weight:600;font-size:16px;font-family:inherit;flex:none}
 .aa[aria-pressed="true"]{background:var(--sage);color:var(--sageink);border-color:var(--sage)}
 .status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:-4px;font-size:13px}
 .status.ok{align-self:flex-start;background:var(--sage2);color:#E8EFE4;border-radius:10px;padding:5px 10px;font-weight:600}
@@ -49,10 +50,10 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
 .status button{min-height:38px;padding:0 14px;border:0;border-radius:19px;background:var(--sage);color:var(--sageink);font-weight:700;font-size:14px;font-family:inherit}
 .bar{flex:1 1 100%;height:6px;border-radius:3px;background:var(--card2);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .2s}
-.scan{border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:172px}
-.view{position:relative;flex:1 1 0;min-height:110px;border-radius:18px;background:#232622;display:grid;place-items:center;overflow:hidden}
-.view .hint{border:1.5px dashed rgba(169,200,161,.6);border-radius:16px;width:70%;height:62%;max-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--sage);font-size:32px;font-weight:400}
-.view .hint em{font-style:normal;font-size:14px;color:var(--mute)}
+.scan{border-radius:22px;padding:8px;display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:auto}
+.view{position:relative;flex:1 1 0;min-height:84px;border-radius:16px;background:#232622;display:grid;place-items:center;overflow:hidden}
+.view .hint{border:1.5px dashed rgba(169,200,161,.6);border-radius:16px;width:70%;height:70%;max-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sage);font-size:24px;font-weight:400}
+.view .hint em{font-style:normal;font-size:13px;color:var(--mute)}
 .view canvas{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .view.has canvas{display:block}.view.has .hint{display:none}
 .busy{position:absolute;inset:0;background:rgba(35,38,34,.82);color:var(--sage);display:none;place-items:center;font-weight:600;font-size:19px;text-align:center;padding:12px;z-index:2}
@@ -65,20 +66,20 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
 .picks button{min-height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:transparent;color:var(--ink);font-weight:600;font-size:18px;font-family:inherit}
 .picks button[aria-pressed="true"]{background:var(--sage);color:var(--sageink);border-color:var(--sage)}
 .msg{color:var(--ink);font-size:15px;display:none;background:rgba(35,38,34,.9);border-radius:14px;padding:10px 12px}.msg.on{display:block}
-.row{display:flex;gap:10px}
-.btn{flex:1;min-height:52px;border-radius:26px;font-weight:600;font-size:var(--f-btn);font-family:inherit;display:grid;place-items:center;text-align:center;cursor:pointer}
+.row{display:flex;gap:8px;flex:none}
+.btn{flex:1;min-width:0;min-height:38px;border-radius:19px;font-weight:600;font-size:15px;font-family:inherit;display:grid;place-items:center;text-align:center;cursor:pointer}
 .btn.pri{background:var(--sage);color:var(--sageink);flex:1.25;border:0}
 .btn.sec{white-space:nowrap}
-.btn.sec{color:var(--ink);font-weight:500;font-size:calc(var(--f-btn) - 2px);padding:0 6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));border:1.5px solid var(--edge)}
+.btn.sec{color:var(--ink);font-weight:500;font-size:13px;padding:0 6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));border:1.5px solid var(--edge)}
 .btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .loc{display:flex;flex-direction:column;gap:6px}
 .lhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 6px}
-.lhead span{grid-column:1;text-align:center}
+.lhead span{grid-column:1/-1;text-align:left;padding-left:8px;white-space:nowrap}
 .lfoot{display:flex;justify-content:flex-start;margin-top:-2px}
-.lhead span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
-.lfoot button{min-height:36px;padding:0 12px;white-space:nowrap;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;font-family:inherit}
+.lhead span{font-size:14px;letter-spacing:.02em;color:var(--ink);font-weight:600}
+.lfoot button{min-height:32px;padding:0 12px;white-space:nowrap;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;font-family:inherit}
 .seg{display:flex;gap:4px;padding:5px;border-radius:22px}
-.seg button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:17px;background:transparent;color:var(--mute);font-family:inherit;padding:4px 2px}
+.seg button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border:0;border-radius:15px;background:transparent;color:var(--mute);font-family:inherit;padding:4px 2px}
 .seg .pl{font-size:calc(var(--f-btn) - 1px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .seg button small{font-size:12px;font-weight:500;letter-spacing:.3px;white-space:nowrap}
 .seg button.fx{background:#26382B;margin-left:0}
@@ -91,17 +92,17 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
 .field span{font-size:var(--f-in);font-weight:500;min-width:1.1em;color:var(--sageink)}
 .field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--sageink);font-weight:600;font-size:var(--f-in);font-family:inherit;padding:4px 0}
 .field input::placeholder{color:rgba(31,42,29,.55);font-weight:500}
-.clear{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--sageink);color:var(--sage);font-size:22px}
+.clear{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:var(--sageink);color:var(--sage);font-size:22px}
 .outs{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:4px 18px;box-shadow:0 10px 24px rgba(20,24,19,.28)}
 .out{display:flex;align-items:center;gap:12px;min-height:var(--row);border-top:1px solid var(--line)}
 .out:first-child{border-top:0}
-.out .ic{width:38px;height:38px;flex:none;border-radius:50%;background:var(--sage2);color:#EAF2E6;display:grid;place-items:center;font-size:17px;font-weight:600}
+.out .ic{width:32px;height:32px;flex:none;border-radius:50%;background:var(--sage2);color:#EAF2E6;display:grid;place-items:center;font-size:15px;font-weight:600}
 .out .lab{font-size:calc(var(--f-lab) + 2px);font-weight:600;letter-spacing:.06em;color:var(--mute);flex:1;min-width:0}
 .out .val{font-size:var(--f-out);font-weight:500;letter-spacing:-.4px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rates{border-radius:22px;padding:10px 6px 10px;display:flex;flex-direction:column;gap:8px}
+.rates{border-radius:22px;padding:8px 6px 8px;display:flex;flex-direction:column;gap:8px}
 .rtop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 12px;font-size:14px;color:var(--mute)}
 .rtop .old{color:var(--amber);font-weight:600}
-.rtop button{min-height:34px;padding:0 14px;flex:none;border:1px solid var(--edge);border-radius:17px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;font-family:inherit}
+.rtop button{min-height:30px;padding:0 14px;flex:none;border:1px solid var(--edge);border-radius:17px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;font-family:inherit}
 .stats{display:grid;grid-template-columns:repeat(3,1fr)}
 .stats div{text-align:center;padding:0 4px;border-left:1px solid var(--line)}
 .stats div:first-child{border-left:0}
@@ -150,7 +151,7 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:400;letter-spacing:-.3px
     </div>
   </section>
 
-  <div class="loc"><div class="lhead"><span>I'm in</span></div><div class="seg glass" role="group" aria-label="I'm in" id="seg"></div><div class="lfoot"><button type="button" id="chg">Change location currency →</button></div></div>
+  <div class="loc"><div class="lhead"><span>Location today select</span></div><div class="seg glass" role="group" aria-label="Location today select" id="seg"></div><div class="lfoot"><button type="button" id="chg">Change location currency →</button></div></div>
 
   <div class="field glass">
     <span id="sym">฿</span>
@@ -222,7 +223,7 @@ function cursNow(){return [trip[1],'AED','GBP','USD']}
 var SEED={"THB":33.863876,"JPY":160.357132,"KRW":1312.794286,"CNY":6.679703,"HKD":7.835217,"TWD":32.988533,"SGD":1.292936,"MYR":4.163628,"IDR":18409.786217,"VND":26002.526033,"PHP":64.194099,"INR":92.816764,"LKR":332.592365,"MVR":15.430144,"NPR":148.500459,"PKR":276.168287,"AUD":1.518667,"NZD":1.852351,"CAD":1.423664,"MXN":19.820817,"BRL":5.692859,"ZAR":17.395945,"KES":130.11072,"MUR":46.726955,"SCR":14.060164,"EGP":54.000586,"MAD":10.146202,"TRY":51.034303,"SAR":3.75,"QAR":3.64,"OMR":0.384497,"BHD":0.376,"KWD":0.309205,"JOD":0.709,"EUR":0.920296,"CHF":0.852421,"NOK":9.891318,"SEK":10.319808,"DKK":6.879241,"ISK":126.06543,"PLN":4.076846,"CZK":22.459229,"HUF":339.548994,"AED":3.6725,"GBP":0.76957,"USD":1};
 var ASSETS=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png',
   'ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-simd-lstm.wasm.js','ocr/tesseract-core-lstm.wasm.js','ocr/eng.traineddata.gz'];
-var CACHE='lfm-exchange-v16';
+var CACHE='lfm-exchange-v17';
 /* inside Claude's preview: no offline saving or live rates, and the language file has a different name */
 var PREVIEW=/[?&]preview\b/.test(location.search)||!/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname);
 

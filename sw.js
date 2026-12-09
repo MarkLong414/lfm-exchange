@@ -1,5 +1,5 @@
 /* LF&M Exchange service worker: serves the saved copy first so the app works with no signal. */
-const CACHE = 'lfm-exchange-v16';
+const CACHE = 'lfm-exchange-v17';
 
 self.addEventListener('install', () => self.skipWaiting());
 
